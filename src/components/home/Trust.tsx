@@ -1,6 +1,8 @@
 import { Building2, Database, Fingerprint, Plus, SlidersHorizontal } from "lucide-react";
 
-import { Reveal, SectionHeading, SITE, TextLink, Tilt } from "./primitives";
+import { Link } from "@tanstack/react-router";
+
+import { Reveal, SectionHeading, textLinkClass, Tilt } from "./primitives";
 
 const markers = [
   { label: "استقلال هویتی", icon: Fingerprint },
@@ -78,7 +80,7 @@ export function Trust() {
             ))}
           </div>
           <Reveal className="mt-6">
-            <TextLink href={`${SITE}/trust`}>مشاهده همه پرسش‌ها و پاسخ‌ها ↗</TextLink>
+            <Link to="/trust" className={textLinkClass}>مشاهده همه پرسش‌ها و پاسخ‌ها ←</Link>
           </Reveal>
         </div>
       </div>

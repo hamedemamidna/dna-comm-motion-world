@@ -112,6 +112,9 @@ export function SectionHeading({
   );
 }
 
+export const textLinkClass =
+  "inline-flex items-center gap-1 border-b border-primary-glow/50 pb-0.5 text-sm font-semibold text-foreground transition-colors hover:border-primary-glow hover:text-primary-glow";
+
 export function TextLink({
   href,
   children,
@@ -127,10 +130,7 @@ export function TextLink({
     <a
       href={href}
       {...(external ? { target: "_blank", rel: "noopener noreferrer" } : {})}
-      className={cn(
-        "inline-flex items-center gap-1 border-b border-primary-glow/50 pb-0.5 text-sm font-semibold text-foreground transition-colors hover:border-primary-glow hover:text-primary-glow",
-        className,
-      )}
+      className={cn(textLinkClass, className)}
     >
       {children}
     </a>

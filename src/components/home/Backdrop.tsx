@@ -2,9 +2,10 @@ import { ClientOnly } from "@tanstack/react-router";
 import { lazy, Suspense, useEffect, useRef } from "react";
 
 const HelixScene = lazy(() => import("./HelixScene"));
+const WorldsScene = lazy(() => import("./WorldsScene"));
 
 /** Fixed 3D scene behind the whole page; it dims once the visitor scrolls past the hero. */
-export function Backdrop() {
+export function Backdrop({ scene = "helix" }: { scene?: "helix" | "worlds" }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -25,7 +26,7 @@ export function Backdrop() {
       <div ref={ref} className="absolute inset-0 max-lg:opacity-60">
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
-            <HelixScene />
+            {scene === "worlds" ? <WorldsScene /> : <HelixScene />}
           </Suspense>
         </ClientOnly>
       </div>

@@ -1,3 +1,5 @@
+import { Link } from "@tanstack/react-router";
+
 import { Logo, SITE } from "./primitives";
 
 const explore = [
@@ -11,7 +13,6 @@ const explore = [
 const info = [
   { label: "مسیر تحول و تحویل محصول", href: `${SITE}/journey` },
   { label: "اقتصاد پلتفرمی", href: `${SITE}/platform-economy` },
-  { label: "مرکز اعتماد", href: `${SITE}/trust` },
   { label: "درباره DNAcomm", href: `${SITE}/about` },
   { label: "همکاری و درخواست مشاوره", href: `${SITE}/contact` },
   { label: "ورود به پنل AppOn ↗", href: "https://appon.dnacomm.ir/", external: true },
@@ -30,9 +31,9 @@ export function Footer() {
     <footer className="relative border-t border-border bg-background/80 backdrop-blur-xl">
       <div className="mx-auto grid max-w-7xl gap-10 px-5 py-16 sm:grid-cols-2 lg:grid-cols-[1.3fr_1fr_1fr_1fr_1fr] lg:px-8">
         <div>
-          <a href="#hero" aria-label="DNAcomm — خانه">
+          <Link to="/" aria-label="DNAcomm — خانه">
             <Logo />
-          </a>
+          </Link>
           <p className="mt-5 text-sm font-bold" dir="ltr">The Genetics of Communication</p>
           <p className="mt-2 text-lg font-extrabold">عناصر محدود. امکان‌های نامحدود.</p>
           <p className="mt-3 text-sm leading-7 text-muted-foreground">استودیوی حل مسئله، پلتفرم و کارخانه آفرینش محصولات دیجیتال.</p>
@@ -52,6 +53,9 @@ export function Footer() {
         <nav aria-label="همکاری و اطلاعات">
           <h2 className="mb-4 text-sm font-extrabold">همکاری و اطلاعات</h2>
           <ul className="grid gap-2.5">
+            <li>
+              <Link to="/trust" className={link}>مرکز اعتماد</Link>
+            </li>
             {info.map((l) => (
               <li key={l.label}>
                 <a href={l.href} className={link} {...(l.external ? { target: "_blank", rel: "noopener noreferrer" } : {})}>

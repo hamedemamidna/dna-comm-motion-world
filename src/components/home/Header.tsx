@@ -1,4 +1,5 @@
 import { ChevronDown, Menu, X } from "lucide-react";
+import { Link } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 
 import { cn } from "@/lib/utils";
@@ -12,17 +13,19 @@ const techLinks = [
   { label: "اقتصاد پلتفرمی", href: `${SITE}/platform-economy` },
 ];
 
-const navLinks = [
-  { label: "خانه", href: "#hero", current: true },
+type NavItem = { label: string; href?: string; to?: "/" | "/trust"; children?: { label: string; href: string }[] };
+
+const navLinks: NavItem[] = [
+  { label: "خانه", to: "/" },
   { label: "جدول تناوبی", href: `${SITE}/discovery` },
   { label: "محصولات", href: `${SITE}/apps` },
   { label: "سازمان‌ها", href: `${SITE}/organizations` },
   { label: "فناوری و راه‌حل‌ها", children: techLinks },
-  { label: "مرکز اعتماد", href: `${SITE}/trust` },
+  { label: "مرکز اعتماد", to: "/trust" },
   { label: "درباره ما", href: `${SITE}/about` },
 ];
 
-export function Header() {
+export function Header({ current = "/" }: { current?: "/" | "/trust" }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -41,9 +44,9 @@ export function Header() {
       )}
     >
       <div className="mx-auto flex h-16 max-w-7xl items-center justify-between gap-4 px-5 lg:px-8">
-        <a href="#hero" aria-label="DNAcomm — خانه">
+        <Link to="/" aria-label="DNAcomm — خانه">
           <Logo />
-        </a>
+        </Link>
 
         <nav aria-label="ناوبری اصلی" className="hidden items-center gap-1 lg:flex">
           {navLinks.map((item) =>
@@ -68,15 +71,23 @@ export function Header() {
                   ))}
                 </div>
               </div>
+            ) : item.to ? (
+              <Link
+                key={item.label}
+                to={item.to}
+                {...(item.to === current ? { "aria-current": "page" as const } : {})}
+                className={cn(
+                  "rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground",
+                  item.to === current ? "font-bold text-primary-glow" : "text-muted-foreground",
+                )}
+              >
+                {item.label}
+              </Link>
             ) : (
               <a
                 key={item.label}
                 href={item.href}
-                {...(item.current ? { "aria-current": "page" as const } : {})}
-                className={cn(
-                  "rounded-md px-3 py-2 text-sm transition-colors hover:text-foreground",
-                  item.current ? "font-bold text-primary-glow" : "text-muted-foreground",
-                )}
+                className="rounded-md px-3 py-2 text-sm text-muted-foreground transition-colors hover:text-foreground"
               >
                 {item.label}
               </a>
@@ -106,17 +117,30 @@ export function Header() {
       {open ? (
         <nav aria-label="ناوبری موبایل" className="max-h-[75vh] overflow-y-auto border-t border-border px-5 py-4 lg:hidden">
           <ul className="grid gap-1">
-            {navLinks.flatMap((item) => (item.children ? item.children : [item])).map((item) => (
-              <li key={item.label}>
-                <a
-                  href={item.href}
-                  onClick={() => setOpen(false)}
-                  className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
-                >
-                  {item.label}
-                </a>
-              </li>
-            ))}
+            {navLinks
+              .flatMap((item): NavItem[] => item.children ?? [item])
+              .map((item) => (
+                <li key={item.label}>
+                  {item.to ? (
+                    <Link
+                      to={item.to}
+                      onClick={() => setOpen(false)}
+                      {...(item.to === current ? { "aria-current": "page" as const } : {})}
+                      className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground aria-[current=page]:font-bold aria-[current=page]:text-primary-glow"
+                    >
+                      {item.label}
+                    </Link>
+                  ) : (
+                    <a
+                      href={item.href}
+                      onClick={() => setOpen(false)}
+                      className="block rounded-lg px-3 py-2.5 text-sm text-muted-foreground hover:bg-accent hover:text-foreground"
+                    >
+                      {item.label}
+                    </a>
+                  )}
+                </li>
+              ))}
           </ul>
         </nav>
       ) : null}

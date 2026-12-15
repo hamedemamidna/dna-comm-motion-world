@@ -93,7 +93,7 @@ function Helix({ reducedMotion }: { reducedMotion: boolean }) {
   );
 }
 
-function Dust({ reducedMotion }: { reducedMotion: boolean }) {
+export function Dust({ reducedMotion }: { reducedMotion: boolean }) {
   const points = useRef<THREE.Points>(null);
   const positions = useMemo(() => {
     const count = 700;
