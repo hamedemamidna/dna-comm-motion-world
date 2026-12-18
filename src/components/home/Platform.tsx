@@ -1,9 +1,48 @@
+import { Link } from "@tanstack/react-router";
 import type { CSSProperties } from "react";
 
-import { ButtonLink, Reveal, SectionHeading, SITE, TextLink, Tilt } from "./primitives";
+import { cn } from "@/lib/utils";
 
-const services = ["آموزشگاه", "فروشگاه", "مشاوره", "رزرواسیون", "باشگاه مشتریان", "خدمات سازمانی"];
+import { ButtonLink, Reveal, SectionHeading, SITE, TextLink, textLinkClass, Tilt } from "./primitives";
+
+export const services = ["آموزشگاه", "فروشگاه", "مشاوره", "رزرواسیون", "باشگاه مشتریان", "خدمات سازمانی"];
 const layers = ["قابلیت‌های بنیادی", "پیکربندی", "محیط اجرا", "مدیریت"];
+
+/** The AppOn technology layers as a floating isometric stack. */
+export function IsoStack({ className }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={cn("iso-scene grid h-72 place-items-center", className)}>
+      <div className="iso-stack">
+        {layers.map((label, n) => (
+          <div key={label} className="iso-layer" style={{ "--n": n } as CSSProperties}>
+            {label}
+          </div>
+        ))}
+      </div>
+    </div>
+  );
+}
+
+/** Apptopus services circling one product core. */
+export function ServiceOrbit({ className }: { className?: string }) {
+  return (
+    <div aria-hidden="true" className={cn("orbit-scene grid h-72 place-items-center", className)}>
+      <div className="orbit">
+        <div className="orbit-ring inner" />
+        <div className="orbit-ring">
+          {services.map((s, k) => (
+            <div key={s} className="orbit-item" style={{ "--k": k } as CSSProperties}>
+              <div className="orbit-chip" style={{ "--k": k } as CSSProperties}>
+                <span>{s}</span>
+              </div>
+            </div>
+          ))}
+        </div>
+        <div className="orbit-core" />
+      </div>
+    </div>
+  );
+}
 
 export function Platform() {
   return (
@@ -12,7 +51,7 @@ export function Platform() {
         <SectionHeading
           kicker="PLATFORM + STUDIO"
           title="AppOn و Apptopus"
-          action={<TextLink href={`${SITE}/technology`}>جزئیات معماری ←</TextLink>}
+          action={<Link to="/technology" className={textLinkClass}>جزئیات معماری ←</Link>}
         />
 
         <div className="grid gap-8 lg:grid-cols-2">
@@ -26,21 +65,13 @@ export function Platform() {
                   قابلیت‌های بنیادی فناوری برای ساخت و پیکربندی محصولات دیجیتال.
                 </p>
 
-                <div aria-hidden="true" className="iso-scene z-pop-3 my-10 grid h-72 place-items-center">
-                  <div className="iso-stack">
-                    {layers.map((label, n) => (
-                      <div key={label} className="iso-layer" style={{ "--n": n } as CSSProperties}>
-                        {label}
-                      </div>
-                    ))}
-                  </div>
-                </div>
+                <IsoStack className="z-pop-3 my-10" />
 
                 <div className="z-pop-1 flex flex-wrap items-center gap-x-5 gap-y-3">
                   <ButtonLink href="https://appon.dnacomm.ir/" external>
                     ورود به پنل AppOn ↗
                   </ButtonLink>
-                  <TextLink href={`${SITE}/technology`}>توانمندی‌های AppOn ←</TextLink>
+                  <Link to="/technology" hash="technology-universe" className={textLinkClass}>توانمندی‌های AppOn ←</Link>
                   <TextLink href={`${SITE}/journey`}>مسیر تحویل محصول ←</TextLink>
                 </div>
               </div>
@@ -57,21 +88,7 @@ export function Platform() {
                 </p>
                 <p className="mt-3 leading-8 text-muted-foreground">خدمات قابل‌تشخیص کسب‌وکار، نه تکرار مفهوم فناوری AppOn.</p>
 
-                <div aria-hidden="true" className="orbit-scene z-pop-3 my-6 grid h-72 place-items-center">
-                  <div className="orbit">
-                    <div className="orbit-ring inner" />
-                    <div className="orbit-ring">
-                      {services.map((s, k) => (
-                        <div key={s} className="orbit-item" style={{ "--k": k } as CSSProperties}>
-                          <div className="orbit-chip" style={{ "--k": k } as CSSProperties}>
-                            <span>{s}</span>
-                          </div>
-                        </div>
-                      ))}
-                    </div>
-                    <div className="orbit-core" />
-                  </div>
-                </div>
+                <ServiceOrbit className="z-pop-3 my-6" />
                 <p className="text-xs leading-6 text-muted-foreground">
                   Apptopus — ترکیب مفهومی خدمات در یک محصول؛ تصویر مفهومی است و نمای واقعی محصول نیست.
                 </p>

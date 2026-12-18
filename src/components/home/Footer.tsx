@@ -5,7 +5,6 @@ import { Logo, SITE } from "./primitives";
 const explore = [
   { label: "جدول تناوبی اینترنت", href: `${SITE}/discovery` },
   { label: "محصولات و اپلیکیشن‌ها", href: `${SITE}/apps` },
-  { label: "فناوری AppOn", href: `${SITE}/technology` },
   { label: "راهکارهای Apptopus", href: `${SITE}/solutions` },
   { label: "پروژه‌های سازمانی", href: `${SITE}/organizations` },
 ];
@@ -47,6 +46,9 @@ export function Footer() {
                 <a href={l.href} className={link}>{l.label}</a>
               </li>
             ))}
+            <li>
+              <Link to="/technology" className={link}>فناوری AppOn</Link>
+            </li>
           </ul>
         </nav>
 

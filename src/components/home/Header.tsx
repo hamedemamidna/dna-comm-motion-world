@@ -6,14 +6,15 @@ import { cn } from "@/lib/utils";
 
 import { Logo, SITE } from "./primitives";
 
-const techLinks = [
-  { label: "AppOn", href: `${SITE}/technology` },
+type Page = "/" | "/trust" | "/technology";
+type NavItem = { label: string; href?: string; to?: Page; children?: NavItem[] };
+
+const techLinks: NavItem[] = [
+  { label: "AppOn", to: "/technology" },
   { label: "راه‌حل‌های Apptopus", href: `${SITE}/solutions` },
   { label: "مسیر تحویل", href: `${SITE}/journey` },
   { label: "اقتصاد پلتفرمی", href: `${SITE}/platform-economy` },
 ];
-
-type NavItem = { label: string; href?: string; to?: "/" | "/trust"; children?: { label: string; href: string }[] };
 
 const navLinks: NavItem[] = [
   { label: "خانه", to: "/" },
@@ -25,7 +26,7 @@ const navLinks: NavItem[] = [
   { label: "درباره ما", href: `${SITE}/about` },
 ];
 
-export function Header({ current = "/" }: { current?: "/" | "/trust" }) {
+export function Header({ current = "/" }: { current?: Page }) {
   const [scrolled, setScrolled] = useState(false);
   const [open, setOpen] = useState(false);
 
@@ -60,15 +61,26 @@ export function Header({ current = "/" }: { current?: "/" | "/trust" }) {
                   <ChevronDown className="size-3.5 transition-transform group-hover:rotate-180" />
                 </button>
                 <div className="invisible absolute right-0 top-full w-56 origin-top translate-y-2 rounded-xl p-2 opacity-0 transition-all duration-300 glass [transform:perspective(600px)_rotateX(-12deg)] group-focus-within:visible group-focus-within:opacity-100 group-focus-within:[transform:none] group-hover:visible group-hover:opacity-100 group-hover:[transform:none]">
-                  {item.children.map((child) => (
-                    <a
-                      key={child.label}
-                      href={child.href}
-                      className="block rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
-                    >
-                      {child.label}
-                    </a>
-                  ))}
+                  {item.children.map((child) =>
+                    child.to ? (
+                      <Link
+                        key={child.label}
+                        to={child.to}
+                        {...(child.to === current ? { "aria-current": "page" as const } : {})}
+                        className="block rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground aria-[current=page]:font-bold aria-[current=page]:text-primary-glow"
+                      >
+                        {child.label}
+                      </Link>
+                    ) : (
+                      <a
+                        key={child.label}
+                        href={child.href}
+                        className="block rounded-lg px-3 py-2 text-sm text-muted-foreground transition-colors hover:bg-accent hover:text-foreground"
+                      >
+                        {child.label}
+                      </a>
+                    ),
+                  )}
                 </div>
               </div>
             ) : item.to ? (

@@ -573,7 +573,63 @@ details[open] .faq-plus { transform: rotate(45deg); }
   to { opacity: 1; transform: none; }
 }
 
+/* ---------- technology page ---------- */
+.role-card {
+  border: 1px solid color-mix(in oklab, var(--primary-glow) 30%, transparent);
+  background: linear-gradient(160deg, color-mix(in oklab, var(--primary) 16%, var(--card)), color-mix(in oklab, var(--card) 80%, transparent) 60%);
+  backdrop-filter: blur(14px);
+  box-shadow: var(--shadow-deep);
+}
+.role-num {
+  font-size: clamp(5rem, 12vw, 9rem);
+  font-weight: 900;
+  line-height: 0.8;
+  color: transparent;
+  -webkit-text-stroke: 1px color-mix(in oklab, var(--primary-glow) 55%, transparent);
+  direction: ltr;
+}
+.out-stage { perspective: 900px; }
+.out-chip {
+  transform-style: preserve-3d;
+  border: 1px solid color-mix(in oklab, var(--primary-glow) 60%, transparent);
+  background: linear-gradient(150deg, color-mix(in oklab, var(--primary) 50%, var(--card)), var(--card));
+  box-shadow: 0 8px 0 0 color-mix(in oklab, var(--primary) 55%, black), 0 30px 40px -18px color-mix(in oklab, var(--primary) 80%, transparent);
+  animation: chip-float 7s ease-in-out infinite;
+  animation-delay: calc(var(--n) * -2.3s);
+}
+@keyframes chip-float {
+  0%, 100% { transform: rotateX(16deg) rotateY(-14deg) translate3d(0, 0, 0); }
+  50% { transform: rotateX(-6deg) rotateY(12deg) translate3d(0, -12px, 36px); }
+}
+.cap-stage { perspective: 1600px; }
+.cap-tile {
+  border: 1px solid var(--border);
+  background: color-mix(in oklab, var(--card) 80%, transparent);
+  backdrop-filter: blur(10px);
+}
+.cap-panel {
+  transform-origin: 100% 50%;
+  animation: panel-flip 0.65s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+@keyframes panel-flip {
+  from { opacity: 0; transform: rotateY(-32deg) translate3d(-40px, 0, -120px); }
+  to { opacity: 1; transform: none; }
+}
+.cap-row {
+  animation: cap-row-in 0.5s cubic-bezier(0.2, 0.7, 0.2, 1) backwards;
+  animation-delay: calc(var(--i) * 70ms + 200ms);
+}
+@keyframes cap-row-in {
+  from { opacity: 0; transform: translate3d(24px, 0, 0); }
+  to { opacity: 1; transform: none; }
+}
+.status-dot { display: inline-block; width: 0.6rem; height: 0.6rem; border-radius: 999px; flex-shrink: 0; }
+.status-dot[data-status="available"] { background: oklch(0.78 0.16 160); box-shadow: 0 0 10px oklch(0.78 0.16 160); }
+.status-dot[data-status="developing"] { background: var(--accent-warm); box-shadow: 0 0 10px var(--accent-warm); }
+.status-dot[data-status="verify"] { background: var(--muted-foreground); }
+
 @media (prefers-reduced-motion: reduce) {
+  .out-chip, .cap-panel, .cap-row { animation: none !important; }
   html { scroll-behavior: auto; }
   .world-card, .license-dash, .faq-item > p { animation: none !important; }
   .reveal, .hero-word, .fade-up { opacity: 1 !important; transform: none !important; animation: none !important; transition: none !important; }
