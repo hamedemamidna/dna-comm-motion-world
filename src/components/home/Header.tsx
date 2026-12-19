@@ -6,7 +6,7 @@ import { cn } from "@/lib/utils";
 
 import { Logo, SITE } from "./primitives";
 
-type Page = "/" | "/trust" | "/technology";
+type Page = "/" | "/trust" | "/technology" | "/organizations";
 type NavItem = { label: string; href?: string; to?: Page; children?: NavItem[] };
 
 const techLinks: NavItem[] = [
@@ -20,7 +20,7 @@ const navLinks: NavItem[] = [
   { label: "خانه", to: "/" },
   { label: "جدول تناوبی", href: `${SITE}/discovery` },
   { label: "محصولات", href: `${SITE}/apps` },
-  { label: "سازمان‌ها", href: `${SITE}/organizations` },
+  { label: "سازمان‌ها", to: "/organizations" },
   { label: "فناوری و راه‌حل‌ها", children: techLinks },
   { label: "مرکز اعتماد", to: "/trust" },
   { label: "درباره ما", href: `${SITE}/about` },

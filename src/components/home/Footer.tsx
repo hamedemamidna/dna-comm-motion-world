@@ -6,7 +6,6 @@ const explore = [
   { label: "جدول تناوبی اینترنت", href: `${SITE}/discovery` },
   { label: "محصولات و اپلیکیشن‌ها", href: `${SITE}/apps` },
   { label: "راهکارهای Apptopus", href: `${SITE}/solutions` },
-  { label: "پروژه‌های سازمانی", href: `${SITE}/organizations` },
 ];
 
 const info = [
@@ -46,6 +45,9 @@ export function Footer() {
                 <a href={l.href} className={link}>{l.label}</a>
               </li>
             ))}
+            <li>
+              <Link to="/organizations" className={link}>پروژه‌های سازمانی</Link>
+            </li>
             <li>
               <Link to="/technology" className={link}>فناوری AppOn</Link>
             </li>

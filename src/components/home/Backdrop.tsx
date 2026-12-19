@@ -4,9 +4,10 @@ import { lazy, Suspense, useEffect, useRef } from "react";
 const HelixScene = lazy(() => import("./HelixScene"));
 const WorldsScene = lazy(() => import("./WorldsScene"));
 const CapabilityScene = lazy(() => import("./CapabilityScene"));
+const OrgScene = lazy(() => import("./OrgScene"));
 
 /** Fixed 3D scene behind the whole page; it dims once the visitor scrolls past the hero. */
-export function Backdrop({ scene = "helix" }: { scene?: "helix" | "worlds" | "capabilities" }) {
+export function Backdrop({ scene = "helix" }: { scene?: "helix" | "worlds" | "capabilities" | "organizations" }) {
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -27,7 +28,7 @@ export function Backdrop({ scene = "helix" }: { scene?: "helix" | "worlds" | "ca
       <div ref={ref} className="absolute inset-0 max-lg:opacity-60">
         <ClientOnly fallback={null}>
           <Suspense fallback={null}>
-            {scene === "worlds" ? <WorldsScene /> : scene === "capabilities" ? <CapabilityScene /> : <HelixScene />}
+            {scene === "worlds" ? <WorldsScene /> : scene === "capabilities" ? <CapabilityScene /> : scene === "organizations" ? <OrgScene /> : <HelixScene />}
           </Suspense>
         </ClientOnly>
       </div>

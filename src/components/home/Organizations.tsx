@@ -1,28 +1,9 @@
-import { Reveal, SectionHeading, SITE, TextLink, Tilt } from "./primitives";
+import { Link } from "@tanstack/react-router";
 
-const featured = [
-  {
-    id: "culture",
-    sector: "فرهنگ و رسانه",
-    name: "وزارت فرهنگ و ارشاد اسلامی",
-    product: "رسانه",
-    summary: "اکوسیستم رسانه و جشنواره برای ثبت و بررسی آثار.",
-  },
-  {
-    id: "nursing",
-    sector: "سلامت و خدمات حرفه‌ای",
-    name: "سازمان نظام پرستاری",
-    product: "پرستار من",
-    summary: "خدمات دیجیتال جامعه پرستاری؛ مدیریت شیفت و ابزارهای حرفه‌ای.",
-  },
-];
+import { featured, others } from "@/data/organizations";
 
-const others = [
-  { id: "labor", name: "وزارت تعاون، کار و رفاه اجتماعی", sector: "تعاون و خدمات سازمانی" },
-  { id: "interior", name: "وزارت کشور", sector: "حاکمیت و خدمات عمومی" },
-  { id: "rural", name: "معاونت توسعه روستایی و محرومیت‌زدایی", sector: "توسعه منطقه‌ای" },
-  { id: "education", name: "وزارت آموزش و پرورش", sector: "آموزش" },
-];
+import { Reveal, SectionHeading, SITE, textLinkClass, Tilt } from "./primitives";
+
 
 export function Organizations() {
   return (
@@ -31,7 +12,7 @@ export function Organizations() {
         <SectionHeading
           kicker="تجربه سازمانی"
           title="مسائل بزرگ. راهکارهای واقعی."
-          action={<TextLink href={`${SITE}/organizations`}>جزئیات بیشتر ←</TextLink>}
+          action={<Link to="/organizations" className={textLinkClass}>جزئیات بیشتر ←</Link>}
         />
 
         <div className="grid gap-6 lg:grid-cols-2">

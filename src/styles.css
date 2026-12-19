@@ -628,7 +628,44 @@ details[open] .faq-plus { transform: rotate(45deg); }
 .status-dot[data-status="developing"] { background: var(--accent-warm); box-shadow: 0 0 10px var(--accent-warm); }
 .status-dot[data-status="verify"] { background: var(--muted-foreground); }
 
+/* ---------- organizations ---------- */
+.case-plates { perspective: 900px; }
+.case-plates > div {
+  position: relative;
+  width: 10rem;
+  height: 10rem;
+  transform-style: preserve-3d;
+  transform: rotateX(58deg) rotateZ(-38deg);
+  transition: transform 0.7s cubic-bezier(0.2, 0.7, 0.2, 1);
+}
+.tilt:hover .case-plates > div { transform: rotateX(50deg) rotateZ(-20deg); }
+.case-plates i {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  border-radius: 1.25rem;
+  border: 1px solid color-mix(in oklab, var(--primary-glow) 70%, transparent);
+  background: color-mix(in oklab, var(--primary) 28%, transparent);
+  box-shadow: 0 0 40px color-mix(in oklab, var(--primary) 45%, transparent);
+  color: var(--primary-foreground);
+  transform: translateZ(calc(var(--n) * 34px));
+  animation: plate-breathe 5s ease-in-out infinite;
+  animation-delay: calc(var(--n) * -0.8s);
+}
+.case-plates i:nth-child(2) {
+  border-color: color-mix(in oklab, var(--cream) 55%, transparent);
+  background: color-mix(in oklab, var(--cream) 14%, transparent);
+  box-shadow: none;
+}
+.case-plates i:nth-child(3) { background: var(--gradient-cobalt); }
+@keyframes plate-breathe {
+  0%, 100% { transform: translateZ(calc(var(--n) * 34px)); }
+  50% { transform: translateZ(calc(var(--n) * 50px)); }
+}
+
 @media (prefers-reduced-motion: reduce) {
+  .case-plates i { animation: none !important; }
   .out-chip, .cap-panel, .cap-row { animation: none !important; }
   html { scroll-behavior: auto; }
   .world-card, .license-dash, .faq-item > p { animation: none !important; }
